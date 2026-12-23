@@ -1,0 +1,9 @@
+:root {
+    --text-color: black;
+}
+
+header {
+    display: inline-flex;
+    justify-content: space-between;
+    border: 5px black;
+}

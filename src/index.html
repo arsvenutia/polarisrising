@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+        <title>polaris rising</title>
+
+        <meta name="author" content="et.alii" />
+
+        <link
+            rel="icon"
+            type="image/gif"
+            href="https://64.media.tumblr.com/08afad0e510d077c472967a86f19a079/2408ed4c36a938c0-50/s75x75_c1/df6571b9fdab9f0a237c27a8d901b76a5621466f.gif" />
+
+        <!-- Site Description -->
+        <meta content="Personal site." name="description" />
+        <link rel="stylesheet" href="_data/_css/normalize.css" />
+        <link rel="stylesheet" href="_data/_css/style.css" />
+        <script>
+            const monthData = [
+                { name: "January", numOfDays: 31 },
+                { name: "February", numOfDays: 28 },
+                { name: "March", numOfDays: 31 },
+                { name: "April", numOfDays: 30 },
+                { name: "May", numOfDays: 31 },
+                { name: "June", numOfDays: 30 },
+                { name: "July", numOfDays: 31 },
+                { name: "August", numOfDays: 31 },
+                { name: "September", numOfDays: 30 },
+                { name: "October", numOfDays: 31 },
+                { name: "November", numOfDays: 30 },
+                { name: "December", numOfDays: 31 }
+            ];
+            const dayNamesData = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+            let todayDate = new Date();
+            let thisDay = todayDate.getDay();
+            let thisMonth = todayDate.getMonth();
+            let thisDate = todayDate.getDate();
+            let thisYear = todayDate.getFullYear();
+            if (thisYear % 4 == 0) monthData[1].numOfDays = 29;
+
+            let startSpaces = thisDate;
+            while (startSpaces > 7) startSpaces -= 7;
+            startSpaces = thisDay - startSpaces + 1;
+            if (startSpaces < 0) startSpaces += 7;
+
+            let tableContent = ["<tr>"];
+            for (let i = 0; i < startSpaces; i++) {
+                tableContent.push("<td class='blank'> </td>");
+            }
+            let count = 1;
+            while (count <= monthData[thisMonth].numOfDays) {
+                if (startSpaces == 0) tableContent.push("</tr><tr>");
+                for (let i = startSpaces; i < 7; i++) {
+                    let dayText = count <= monthData[thisMonth].numOfDays ? count : "";
+                    if (count == thisDate) dayText = `<span class='today'>${dayText}</span>`;
+                    tableContent.push(`<td${dayText == "" ? " class='blank'" : ""}>${dayText}</td>`);
+                    count++;
+                }
+                tableContent.push("</tr>");
+                startSpaces = 0;
+            }
+
+            let daysContent = [];
+            for (let i = 0; i < dayNamesData.length; i++) {
+                daysContent.push(`<td>${dayNamesData[i]}</td>`);
+            }
+
+            let calendar = `
+            <table>
+              <thead>
+                <tr class='month'><td colspan="7">${monthData[thisMonth].name} ${thisYear}</td></tr>
+                <tr class='days'>${daysContent.join("")}</tr>
+              </thead>
+              <tbody>${tableContent.join("")}</tbody>
+            </table>
+            `;
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const calendarWidget = document.querySelector("div#widget-calendar");
+                if (calendarWidget) calendarWidget.innerHTML = calendar;
+            });
+        </script>
+
+    </head>
+    <body>
+        <div id="skip"><a href="#content">Skip to content</a></div>
+        <button onclick="topFunction()" id="backscroll" title="Go to top">Top</button>
+
+        <div class="container">
+            <header>
+                <div id="headerdeco">
+                    <p><a href="/index.html">polaris rising</a></p>
+                </div>
+                <!--
+                <details id="navigation" open>
+                    <summary>Navigation</summary>
+                    <nav>
+                        <a href="">link</a>
+                        <a href="">link</a>
+                        <a href="">link</a>
+                        <a href="">link</a>
+                        <a href="">link</a>
+                        <a href="">link</a>
+                        <a href="">link</a>
+                    </nav>
+                </details>
+            -->
+            </header>
+            <main id="content">
+                <div class="third box">
+                    <div class="center-item">
+                        <a href="https://nigelgraz.tumblr.com/post/730103195509145600" title="made by nigelgraz">
+                            <img
+                                src="https://64.media.tumblr.com/193b683641480e4dccfb0329ad1fc6b7/e635ac37eefafd1e-12/s1280x1920/efd835cf078469a8d3ddc3e43ecd4c3aa25021a3.pnj"
+                                class="round-corners"
+                                alt="Portrait of Astarion Ancunin"
+                                loading="lazy" />
+                        </a>
+                    </div>
+                    <blockquote>
+                        I can't put the quote I want here because one of my friends hasn't finished BG3.
+                        <!-- <i>I’ve been dead in the ground for long enough. It’s time to try living again.</i> -->
+                    </blockquote>
+                </div>
+
+                <div class="twothird box">
+                    <h2 style="margin-top: -0.05em;">Maedol! · Bienvenu/e! · Welcome!</h2>
+                   <p>...to Polaris Rising. Take a walk through my celestial garden; there's plenty to be found here, if you are inclined to follow the solar winds on their journeys. They say we are all stardust in the end — so, sibling, find solace in this place where stardust is all we need be and please, enjoy the view. The map is above you, though be warned it is indeed a map and not the territory.</p>
+                   <p>This site holds blog posts, shrines, and what treasures I have accumulated over my travels. Nothing here is compulsory, but I do ask you walk with reverence — these causeways hold more than memory, in the end. Perhaps some of it will go with you when it is time to remember your flesh.</p>
+                   <p>Forever unfinished, but especially so at the moment. I don't even have navigation!</p> 
+                    <h2>Cliques</h2>
+                </div>
+
+                <div class="full box">
+                    <div class="marquee">
+                        <div>
+                            <img src="https://blinkies.cafe/b/display/0272-disabledpride.gif" alt="Disabled Pride" />
+                            <img src="images/bestviewedonpc.gif" alt="best viewed on pc" />
+                            <img src="https://blinkies.cafe/b/display/0205-pluralsystem.gif" alt="Plural system" />
+                            <img src="images/deletetwitter.gif" alt="delete twitter; make a neocities" />
+                            <img src="https://blinkies.cafe/b/display/0124-stars.gif" alt="stargazer" />
+                            <img src="images/ditchsm.gif" alt="ditch social media now" />
+                            <img src="https://blinkies.cafe/b/display/0090-flatline.gif" alt="still hanging on" />
+                            <img src="images/gutenbergproject.gif" alt="gutenberg project" />
+                            <img src="https://blinkies.cafe/b/display/0038-exitbutton2.gif" alt="don't like, don't read" />
+                            <img src="images/html.gif" alt="html: learn it today!" />
+                            <img src="https://blinkies.cafe/b/display/0047-virgo.gif" alt="If Not Me Then Who" />
+                            <img src="images/100-percent-human.png" alt="100% human 0% AI!" />
+                            <img src="images/kindness-profit.gif" alt="kindness > profit" />
+                            <img src="images/polyamory-now.png" alt="polyamory now!" />
+                            <img src="images/transrights.gif" alt="trans rights" />
+                            
+                        </div>
+                    </div>
+                </div>
+
+                <div class="half box clearfix"  style="text-align: justify;">
+                    <h2>About Me</h2>
+                    <a href="https://picrew.me/en/image_maker/2895147" title="make your own?">
+                        <img
+                        src="images/sonapng.png"
+                        class="image-deco float-img-left hide-mobile" />
+                    </a>
+                    <p>I'm Lii (they/them): author, linguist, actor, programmer.</p> 
+                    <p>I run the gamut of absurdism, whump, and philosophy in art. About the only things I don't like are romance and fluff.</p>
+                </div>
+
+                <div class="quarter box style-none">
+                    <h2>Credits</h2>
+                    <ul style="margin-left:-0.2em;">
+                        </li>
+                        <li>
+                            Bechno Kid's <a href="https://bechnokid.neocities.org/resources/code-snippets/">calendar</a>
+                        </li>
+                        <li>
+                            Salaura's <a href="https://salarua.neocities.org/misc/accessible_marquee/">marquee</a>
+                            
+                        </li>
+                        <li>
+                            Magic Pattern's <a href="https://www.magicpattern.design/tools/css-backgrounds">grid CSS</a>
+                        </li>
+                        <li>AB-Pop's <a href="https://github.com/sylviegirly/html-templates/commits?author=AB-Pop">template</a></li>
+                        <li>Petrapixel's <a href="https://petrapixel.neocities.org/about/blinkies">buttons</a></li>
+                    </ul>
+                </div>
+
+                <div class="quarter">
+                    <div class="box hide-mobile">
+                        <div id="widget-calendar"></div>
+                    </div>
+                    <div class="center-item" style="gap: 1.4rem;padding-top:0.5rem"><img src="images/mew.png"><img src="images/minecraftbee.png"></div>
+                </div>
+
+                <div class="twothird box">
+                    <h2>Updates</h2>
+                    <div class="scrollable style-none">
+                        <ul>
+                            <li><b>Date: </b>The website lives, albeit in a new form. Settle in or don't. I certainly haven't.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <script>
+            let mql = window.matchMedia("(max-width: 800px)");
+            if (mql.matches) {
+                document.getElementById("navigation").open = false;
+            }
+        </script>
+
+        <script src="../js/scroll-to-top.js"></script>
+    </body>
+</html>

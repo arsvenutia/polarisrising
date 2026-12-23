@@ -1,0 +1,6 @@
+{
+    "scripts": {
+    "compile": "npx @11ty/eleventy",
+    "build": "npx @11ty/eleventy --serve"
+  }
+}
